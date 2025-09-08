@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 12%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 15% 15%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 15% 15%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 210 80% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 0 0% 75%;
+
+    --accent: 160 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 210 80% 50%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-cf-bg text-cf-text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .frame-container {
+    @apply max-w-full px-4 py-4 bg-cf-bg text-cf-text-primary;
+  }
+  
+  .contact-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-cf-md;
+  }
+  
+  .priority-indicator {
+    @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .priority-high {
+    @apply bg-cf-accent/10 text-cf-accent;
+  }
+  
+  .priority-medium {
+    @apply bg-cf-primary/10 text-cf-primary;
+  }
+  
+  .priority-low {
+    @apply bg-cf-text-secondary/10 text-cf-text-secondary;
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+  
+  .animate-slide-in {
+    animation: slide-in 0.1s ease-out;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(220, 15%, 15%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(220, 15%, 25%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220, 15%, 35%);
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cf-primary focus-visible:ring-offset-2 focus-visible:ring-offset-cf-bg;
+}
+
+/* Loading animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Frame-specific styles */
+.frame-button {
+  @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-cf-md transition-colors focus-ring;
+}
+
+.frame-button-primary {
+  @apply bg-cf-primary text-white hover:bg-cf-primary/90;
+}
+
+.frame-button-secondary {
+  @apply bg-cf-surface text-cf-text-primary border border-cf-text-secondary/20 hover:bg-cf-text-secondary/10;
+}
+
+/* Responsive design helpers */
+@media (max-width: 640px) {
+  .frame-container {
+    @apply px-2 py-2;
+  }
+  
+  .contact-grid {
+    @apply grid-cols-1;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --border: 0 0% 20%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
